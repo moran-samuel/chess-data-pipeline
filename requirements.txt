@@ -1,0 +1,7 @@
+requests
+pandas
+datetime
+fastapi
+sqlalchemy
+uvicorn
+psycopg2-binary

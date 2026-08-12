@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from api.queries import (
     get_games,
     get_players,
+    get_rating_progression,
     get_time_controls,
     get_years,
     get_monthly_stats,
@@ -60,6 +61,11 @@ def years(limit: int = 100):
 @app.get("/time_controls")
 def time_controls(limit: int = 100):
     return get_time_controls(limit)
+
+
+@app.get("/rating_progression/{player}/{year}/{time_control}")
+def rating_progression(player: str, year: int, time_control: str):
+    return get_rating_progression(player, year, time_control)
 
 
 @app.get("/monthly_stats/{player}/{year}/{time_control}")
